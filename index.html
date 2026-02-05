@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Builder - Create Your Professional Portfolio</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/templates.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 Portfolio Builder</h1>
+            <p>Create your professional portfolio in minutes</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <!-- Left Panel: Form Input -->
+            <div class="form-panel">
+                <div class="form-container">
+                    <h2>📝 Your Information</h2>
+                    
+                    <!-- Personal Details Section -->
+                    <fieldset class="form-section">
+                        <legend>👤 Personal Details</legend>
+                        
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email ID *</label>
+                                <input type="email" id="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="college">College Name *</label>
+                                <input type="text" id="college" placeholder="XYZ University" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="branch">Branch / Department *</label>
+                                <input type="text" id="branch" placeholder="Computer Science" required>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Academic Details Section -->
+                    <fieldset class="form-section">
+                        <legend>🎓 Academic Details</legend>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="school10">10th School Name</label>
+                                <input type="text" id="school10" placeholder="School Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="marks10">Percentage (%)</label>
+                                <input type="number" id="marks10" placeholder="85" min="0" max="100" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="school12">12th School Name</label>
+                                <input type="text" id="school12" placeholder="School Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="marks12">Percentage (%)</label>
+                                <input type="number" id="marks12" placeholder="88" min="0" max="100" step="0.01">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Skills Section -->
+                    <fieldset class="form-section">
+                        <legend>🛠 Skills</legend>
+                        <div class="form-group">
+                            <label for="skillsInput">Add Skills (comma-separated)</label>
+                            <input type="text" id="skillsInput" placeholder="JavaScript, React, CSS, Python, SQL...">
+                            <button type="button" id="addSkillBtn" class="btn-secondary">+ Add Skill</button>
+                        </div>
+                        <div id="skillsList" class="skills-list"></div>
+                    </fieldset>
+
+                    <!-- Projects Section -->
+                    <fieldset class="form-section">
+                        <legend>💼 Projects (Add at least 1)</legend>
+                        <div id="projectsList" class="projects-list"></div>
+                        <button type="button" id="addProjectBtn" class="btn-secondary">+ Add Project</button>
+                    </fieldset>
+
+                    <!-- Template Selection -->
+                    <fieldset class="form-section">
+                        <legend>🎨 Choose Template</legend>
+                        <div class="template-selector">
+                            <div class="template-option" data-template="modern">
+                                <div class="template-preview modern-preview"></div>
+                                <span>Modern</span>
+                            </div>
+                            <div class="template-option" data-template="classic">
+                                <div class="template-preview classic-preview"></div>
+                                <span>Classic</span>
+                            </div>
+                            <div class="template-option" data-template="minimal">
+                                <div class="template-preview minimal-preview"></div>
+                                <span>Minimal</span>
+                            </div>
+                            <div class="template-option" data-template="colorful">
+                                <div class="template-preview colorful-preview"></div>
+                                <span>Colorful</span>
+                            </div>
+                            <div class="template-option" data-template="professional">
+                                <div class="template-preview professional-preview"></div>
+                                <span>Professional</span>
+                            </div>
+                            <div class="template-option" data-template="creative">
+                                <div class="template-preview creative-preview"></div>
+                                <span>Creative</span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button id="previewBtn" class="btn-primary">👁 Preview Portfolio</button>
+                        <button id="downloadBtn" class="btn-success">📥 Download PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Live Preview -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h3>📋 Live Preview</h3>
+                    <p class="preview-hint">Your portfolio will appear here</p>
+                </div>
+                <div id="portfolioPreview" class="portfolio-preview">
+                    <!-- Generated portfolio will render here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/templates.js"></script>
+    <script src="js/form-handler.js"></script>
+    <script src="js/preview.js"></script>
+    <script src="js/pdf-generator.js"></script>
+</body>
+</html>
